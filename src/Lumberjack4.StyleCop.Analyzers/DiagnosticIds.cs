@@ -36,5 +36,10 @@ public static class DiagnosticIds
     /// </summary>
     public const string LineEndings = "LSA1401";
 
+    /// <summary>
+    /// The rule that puts a single-statement body on the same line as its condition, inside braces.
+    /// </summary>
+    public const string SingleStatementBody = "LSA1500";
+
     #endregion Public Fields
 }

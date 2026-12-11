@@ -59,7 +59,7 @@ FILES
 say "fixing the house style in $# C# file(s)"
 dotnet format style "$solution" --severity warn --include "$@"
 dotnet format analyzers "$solution" --severity warn --include "$@"
-dotnet format analyzers "$solution" --severity warn --diagnostics LSA1000 LSA1001 LSA1100 --include "$@"
+dotnet format analyzers "$solution" --severity warn --diagnostics LSA1000 LSA1001 LSA1100 LSA1500 --include "$@"
 git add -- "$@"
 
 say "building $solution in Release"

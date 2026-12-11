@@ -10,3 +10,4 @@ LSA1001 | Spacing | Warning | AlignmentAnalyzer
 LSA1100 | Readability | Warning | EndRegionLabelAnalyzer
 LSA1400 | Maintainability | Warning | FileEncodingAnalyzer
 LSA1401 | Maintainability | Warning | LineEndingsAnalyzer
+LSA1500 | Layout | Warning | SingleStatementBodyAnalyzer

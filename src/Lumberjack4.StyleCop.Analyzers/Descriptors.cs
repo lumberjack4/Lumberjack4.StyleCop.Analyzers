@@ -30,6 +30,15 @@ internal static class Descriptors
         "Line up '=' and '=>' on consecutive lines, one space after the longest left-hand side; initializer members align across blank lines.");
 
     /// <summary>
+    /// Describes LSA1500: a single-statement body goes on its condition's line, inside braces.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor SingleStatementBody = Create(
+        DiagnosticIds.SingleStatementBody,
+        "Put a single-statement body on its condition's line",
+        "Put this single-statement body on its condition's line, inside braces",
+        "Put a body of one simple statement on its condition's line inside braces, as in 'if (x is null) { return; }', when it fits.");
+
+    /// <summary>
     /// Describes LSA1100: <c>#endregion</c> repeats its region's label.
     /// </summary>
     internal static readonly DiagnosticDescriptor EndRegionLabel = Create(

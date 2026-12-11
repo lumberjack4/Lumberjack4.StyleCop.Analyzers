@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.Diagnostics;
 
@@ -6,12 +7,18 @@ namespace Lumberjack4.StyleCop.Analyzers;
 
 /// <summary>
 /// Reads the .editorconfig settings the rules depend on, so each project can choose its own limits. The standard keys
-/// (<c>charset</c>, <c>end_of_line</c>) are used where one exists. When a key isn't set, the rules fall back to the
-/// house style's values. It also reads the one MSBuild property the package makes visible to analyzers.
+/// (<c>max_line_length</c>, <c>charset</c>, <c>end_of_line</c>) are used where one exists. When a key isn't set, the
+/// rules fall back to the house style's values. It also reads the one MSBuild property the package makes visible to
+/// analyzers.
 /// </summary>
 internal static class EditorConfigSettings
 {
     #region Internal Fields
+
+    /// <summary>
+    /// The standard key for the longest allowed line of code.
+    /// </summary>
+    internal const string MaxLineLength = "max_line_length";
 
     /// <summary>
     /// The standard key for a file's character set (<c>utf-8</c> or <c>utf-8-bom</c>).
@@ -31,6 +38,11 @@ internal static class EditorConfigSettings
     internal const string BuildingInsideVisualStudio = "build_property.BuildingInsideVisualStudio";
 
     /// <summary>
+    /// The house style's longest line of code, used when <see cref="MaxLineLength"/> isn't set.
+    /// </summary>
+    internal const int DefaultMaxLineLength = 180;
+
+    /// <summary>
     /// The house style's character set, used when <see cref="Charset"/> isn't set.
     /// </summary>
     internal const string DefaultCharset = "utf-8-bom";
@@ -43,6 +55,36 @@ internal static class EditorConfigSettings
     #endregion Internal Fields
 
     #region Internal Methods
+
+    /// <summary>
+    /// Gets a line-length limit for a file.
+    /// </summary>
+    /// <param name="options">
+    /// The analyzer options, which carry the .editorconfig settings.
+    /// </param>
+    /// <param name="tree">
+    /// The file.
+    /// </param>
+    /// <param name="key">
+    /// The setting's key.
+    /// </param>
+    /// <param name="defaultValue">
+    /// The limit when the key isn't set or isn't a positive number.
+    /// </param>
+    /// <returns>
+    /// The limit, or <see cref="Int32.MaxValue"/> when the setting is <c>off</c>.
+    /// </returns>
+    internal static int GetLimit(AnalyzerOptions options, SyntaxTree tree, string key, int defaultValue)
+    {
+        // "off" is the value .editorconfig uses to switch max_line_length off; honour it for every limit.
+        var value = GetValue(options, tree, key);
+        if (value is null) { return defaultValue; }
+
+        if (String.Equals(value, "off", StringComparison.OrdinalIgnoreCase)) { return Int32.MaxValue; }
+
+        // Anything that isn't a positive whole number is a typo: fall back to the default rather than check nothing.
+        return Int32.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out var limit) && limit > 0 ? limit : defaultValue;
+    }
 
     /// <summary>
     /// Gets a setting for a file, lower-cased and trimmed.
