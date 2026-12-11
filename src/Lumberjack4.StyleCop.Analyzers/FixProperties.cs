@@ -30,6 +30,11 @@ internal static class FixProperties
     internal const string Replacement = "LsaReplacement";
 
     /// <summary>
+    /// The key for the line break a file should use (<c>\r\n</c>, <c>\n</c> or <c>\r</c>).
+    /// </summary>
+    internal const string NewLine = "LsaNewLine";
+
+    /// <summary>
     /// The key for whether a file should have a byte order mark (<c>true</c> or <c>false</c>).
     /// </summary>
     internal const string ByteOrderMark = "LsaByteOrderMark";

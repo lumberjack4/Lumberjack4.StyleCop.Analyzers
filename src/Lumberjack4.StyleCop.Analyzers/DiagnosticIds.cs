@@ -31,5 +31,10 @@ public static class DiagnosticIds
     /// </summary>
     public const string FileEncoding = "LSA1400";
 
+    /// <summary>
+    /// The rule that checks a file's line endings against <c>end_of_line</c> (<c>crlf</c> by default).
+    /// </summary>
+    public const string LineEndings = "LSA1401";
+
     #endregion Public Fields
 }

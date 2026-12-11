@@ -47,6 +47,15 @@ internal static class Descriptors
         "Save this file as {0} (charset = {1})",
         "A file's byte order mark must match charset: utf-8-bom (the default) needs one, and utf-8 must not have one.");
 
+    /// <summary>
+    /// Describes LSA1401: the file has line endings other than <c>end_of_line</c>.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor LineEndings = Create(
+        DiagnosticIds.LineEndings,
+        "Line endings don't match end_of_line",
+        "{0} line(s) don't end with {1} (end_of_line = {2})",
+        "Every line must end with end_of_line: crlf (the default), lf or cr. It's reported once per file, on the first wrong line.");
+
     #endregion Internal Fields
 
     #region Private Methods
