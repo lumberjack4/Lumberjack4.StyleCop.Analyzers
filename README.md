@@ -12,6 +12,7 @@ warnings as errors in Release, they fail CI.
 | [LSA1000](docs/rules/LSA1000.md) | Spacing | No space after a spread's `..`: `[..cards]`, not `[.. cards]` | Yes | |
 | [LSA1001](docs/rules/LSA1001.md) | Spacing | `=` and `=>` line up on consecutive lines | Yes | |
 | [LSA1100](docs/rules/LSA1100.md) | Readability | `#endregion` repeats its region's label | Yes | |
+| [LSA1400](docs/rules/LSA1400.md) | Maintainability | The byte order mark matches `charset` (not checked in Visual Studio) | Yes | `charset` (`utf-8-bom`) |
 
 IDs follow StyleCop's category blocks, so `LSA1100` sits with StyleCop's `SA1100` readability rules: LSA1000s Spacing,
 LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s

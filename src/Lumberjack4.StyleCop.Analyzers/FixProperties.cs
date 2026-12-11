@@ -29,6 +29,11 @@ internal static class FixProperties
     /// </summary>
     internal const string Replacement = "LsaReplacement";
 
+    /// <summary>
+    /// The key for whether a file should have a byte order mark (<c>true</c> or <c>false</c>).
+    /// </summary>
+    internal const string ByteOrderMark = "LsaByteOrderMark";
+
     #endregion Internal Fields
 
     #region Internal Methods

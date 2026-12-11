@@ -1,0 +1,11 @@
+<Project>
+
+    <!-- Imported into every project that references the package. It makes the MSBuild property BuildingInsideVisualStudio
+         visible to the analyzers, so LSA1400 can skip Visual Studio, which gives analyzers its own guess at a file's
+         encoding rather than what the compiler read. -->
+
+    <ItemGroup>
+        <CompilerVisibleProperty Include="BuildingInsideVisualStudio" />
+    </ItemGroup>
+
+</Project>

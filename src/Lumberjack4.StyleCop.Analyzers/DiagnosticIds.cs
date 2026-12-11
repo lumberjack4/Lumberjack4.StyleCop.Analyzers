@@ -26,5 +26,10 @@ public static class DiagnosticIds
     /// </summary>
     public const string EndRegionLabel = "LSA1100";
 
+    /// <summary>
+    /// The rule that checks a file's byte order mark against <c>charset</c> (<c>utf-8-bom</c> by default).
+    /// </summary>
+    public const string FileEncoding = "LSA1400";
+
     #endregion Public Fields
 }

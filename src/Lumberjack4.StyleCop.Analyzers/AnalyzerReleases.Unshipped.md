@@ -8,3 +8,4 @@ Rule ID | Category | Severity | Notes
 LSA1000 | Spacing | Warning | SpreadElementSpacingAnalyzer
 LSA1001 | Spacing | Warning | AlignmentAnalyzer
 LSA1100 | Readability | Warning | EndRegionLabelAnalyzer
+LSA1400 | Maintainability | Warning | FileEncodingAnalyzer

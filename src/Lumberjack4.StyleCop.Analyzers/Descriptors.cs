@@ -38,6 +38,15 @@ internal static class Descriptors
         "Write '#endregion {0}' to match its '#region'",
         "Every '#endregion' repeats the label of the '#region' it closes, so the end of a long region says what it ends.");
 
+    /// <summary>
+    /// Describes LSA1400: the file's byte order mark doesn't match <c>charset</c>.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor FileEncoding = Create(
+        DiagnosticIds.FileEncoding,
+        "File encoding doesn't match charset",
+        "Save this file as {0} (charset = {1})",
+        "A file's byte order mark must match charset: utf-8-bom (the default) needs one, and utf-8 must not have one.");
+
     #endregion Internal Fields
 
     #region Private Methods
