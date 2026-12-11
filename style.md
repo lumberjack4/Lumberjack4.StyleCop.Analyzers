@@ -234,7 +234,7 @@ documentation file, so a missing doc is a warning.
 - **Type summaries are descriptive.** A class, record, interface or struct summary explains what the type does and what
   it's for: who uses it, and where it fits in the analyzers. Usually two to four sentences. A reader should understand
   the type's role without opening the file.
-- **Member summaries are short**, with any needed "why" folded in. Name the rule (`LSA1100`) for anything that
+- **Member summaries are short**, with any needed "why" folded in. Name the rule (`LSA1601`) for anything that
   implements one; its page in `docs/rules/` explains it.
 - **Document what the code is and does now, nothing else.** Docs and comments say what a thing is responsible for, what
   it does, and the compiler or editor behaviour behind it. They never mention:
@@ -275,6 +275,11 @@ public enum LineEnding
   it", or "public only so the test project can call it". Not for TODOs, status notes, repeated boilerplate, or anything
   the summary can say in a sentence.
 - Positional records document their parameters with `<param>` tags on the record.
+
+## Sentence spacing
+
+In comments and documentation, put one space after a sentence's `.`, `?` or `!`, never two. LSA1601 checks this; it
+skips code inside comments (`?.`, `!.`, operators, `<c>`, `<code>` and backtick spans).
 
 ## Inline comments
 

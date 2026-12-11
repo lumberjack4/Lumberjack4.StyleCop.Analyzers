@@ -17,6 +17,7 @@ warnings as errors in Release, they fail CI.
 | [LSA1500](docs/rules/LSA1500.md) | Layout | A single-statement body goes on its condition's line: `if (x is null) { return; }` | Yes | `max_line_length` |
 | [LSA1501](docs/rules/LSA1501.md) | Layout | Lines of code fit within `max_line_length` | No | `max_line_length` (180) |
 | [LSA1600](docs/rules/LSA1600.md) | Documentation | `///` lines fit within `lsa_doc_comment_max_line_length` | No | `lsa_doc_comment_max_line_length` (120) |
+| [LSA1601](docs/rules/LSA1601.md) | Documentation | One space, not two, after a sentence's end in comments and documentation | Yes | |
 
 IDs follow StyleCop's category blocks, so `LSA1500` sits with StyleCop's `SA1500` layout rules: LSA1000s Spacing,
 LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s

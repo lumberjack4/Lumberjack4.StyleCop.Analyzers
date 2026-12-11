@@ -52,5 +52,10 @@ public static class DiagnosticIds
     /// </summary>
     public const string DocCommentLineLength = "LSA1600";
 
+    /// <summary>
+    /// The rule that allows one space, not two or more, after the end of a sentence in a comment or documentation.
+    /// </summary>
+    public const string SentenceSpacing = "LSA1601";
+
     #endregion Public Fields
 }

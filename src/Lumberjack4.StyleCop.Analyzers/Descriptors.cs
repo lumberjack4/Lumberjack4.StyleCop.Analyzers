@@ -66,6 +66,15 @@ internal static class Descriptors
         "A /// line must fit within lsa_doc_comment_max_line_length (120 when it isn't set; 'off' turns the check off).");
 
     /// <summary>
+    /// Describes LSA1601: two or more spaces after the end of a sentence in a comment or documentation.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor SentenceSpacing = Create(
+        DiagnosticIds.SentenceSpacing,
+        "Use one space after the end of a sentence",
+        "Use one space after the end of a sentence, not {0}",
+        "In comments and documentation, a sentence ending in '.', '?' or '!' is followed by one space, not two or more.");
+
+    /// <summary>
     /// Describes LSA1400: the file's byte order mark doesn't match <c>charset</c>.
     /// </summary>
     internal static readonly DiagnosticDescriptor FileEncoding = Create(

@@ -13,3 +13,4 @@ LSA1401 | Maintainability | Warning | LineEndingsAnalyzer
 LSA1500 | Layout | Warning | SingleStatementBodyAnalyzer
 LSA1501 | Layout | Warning | LineLengthAnalyzer
 LSA1600 | Documentation | Warning | LineLengthAnalyzer
+LSA1601 | Documentation | Warning | SentenceSpacingAnalyzer
