@@ -10,6 +10,7 @@ warnings as errors in Release, they fail CI.
 | ID | Category | Rule | Fix | Setting |
 |---|---|---|---|---|
 | [LSA1000](docs/rules/LSA1000.md) | Spacing | No space after a spread's `..`: `[..cards]`, not `[.. cards]` | Yes | |
+| [LSA1001](docs/rules/LSA1001.md) | Spacing | `=` and `=>` line up on consecutive lines | Yes | |
 | [LSA1100](docs/rules/LSA1100.md) | Readability | `#endregion` repeats its region's label | Yes | |
 
 IDs follow StyleCop's category blocks, so `LSA1100` sits with StyleCop's `SA1100` readability rules: LSA1000s Spacing,
@@ -38,7 +39,7 @@ The package is on [nuget.org](https://www.nuget.org/packages/Lumberjack4.StyleCo
 [`hooks/pre-commit`](hooks/pre-commit) fixes the house style in the C# files you're committing, then builds the
 solution in Release so anything it can't fix (a missing doc comment) stops the commit. It runs
 `dotnet format style` and `dotnet format analyzers`, which apply the fixes for the `.editorconfig` rules, StyleCop and
-these rules.
+these rules. It never runs `dotnet format whitespace`, because that undoes LSA1001's alignment.
 
 Install it once per clone of a consuming repository:
 

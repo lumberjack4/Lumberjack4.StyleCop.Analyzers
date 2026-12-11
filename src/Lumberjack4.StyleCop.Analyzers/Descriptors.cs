@@ -21,6 +21,15 @@ internal static class Descriptors
         "Write a spread with no space after its '..': [..cards], not [.. cards]. Visual Studio's formatter adds the space, so this removes it.");
 
     /// <summary>
+    /// Describes LSA1001: <c>=</c> and <c>=&gt;</c> line up on consecutive lines.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor Alignment = Create(
+        DiagnosticIds.Alignment,
+        "Align '=' and '=>' on consecutive lines",
+        "Line this '{0}' up with the others at column {1}",
+        "Line up '=' and '=>' on consecutive lines, one space after the longest left-hand side; initializer members align across blank lines.");
+
+    /// <summary>
     /// Describes LSA1100: <c>#endregion</c> repeats its region's label.
     /// </summary>
     internal static readonly DiagnosticDescriptor EndRegionLabel = Create(

@@ -2,7 +2,7 @@ namespace Lumberjack4.StyleCop.Analyzers;
 
 /// <summary>
 /// Holds the ID of every rule in the package, so projects can refer to them in their .editorconfig files (for example
-/// <c>dotnet_diagnostic.LSA1100.severity = none</c>). IDs are numbered in StyleCop's category blocks: LSA1000s Spacing,
+/// <c>dotnet_diagnostic.LSA1001.severity = none</c>). IDs are numbered in StyleCop's category blocks: LSA1000s Spacing,
 /// LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s
 /// Documentation. An ID is permanent: other repositories depend on it, so a rule keeps its ID for life and a retired ID
 /// is never reused.
@@ -15,6 +15,11 @@ public static class DiagnosticIds
     /// The rule that forbids whitespace after a spread element's <c>..</c>: <c>[..cards]</c>, not <c>[.. cards]</c>.
     /// </summary>
     public const string SpreadElementSpacing = "LSA1000";
+
+    /// <summary>
+    /// The rule that lines up <c>=</c> and <c>=&gt;</c> on consecutive lines.
+    /// </summary>
+    public const string Alignment = "LSA1001";
 
     /// <summary>
     /// The rule that makes <c>#endregion</c> repeat its region's label.

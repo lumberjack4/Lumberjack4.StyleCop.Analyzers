@@ -8,8 +8,9 @@
 #   1. Stops if a staged C# file also has unstaged changes: fixing and re-staging it would commit lines you didn't
 #      choose. Stage the whole file, or stash the rest, and commit again.
 #   2. Runs `dotnet format style` and `dotnet format analyzers` on the staged C# files. Together they apply the fixes
-#      for the .editorconfig rules, StyleCop and the LSA rules.
-#   3. Runs the LSA layout fixes once more, because another rule's fix can reformat a line and undo an earlier fix.
+#      for the .editorconfig rules, StyleCop and the LSA rules. `dotnet format whitespace` is never run: it undoes the
+#      alignment LSA1001 asks for.
+#   3. Runs the LSA layout fixes once more, because another rule's fix can reformat a line and break its alignment.
 #   4. Stages the fixed files again.
 #   5. Builds the solution in Release; any warning or error fails the commit.
 #
@@ -58,7 +59,7 @@ FILES
 say "fixing the house style in $# C# file(s)"
 dotnet format style "$solution" --severity warn --include "$@"
 dotnet format analyzers "$solution" --severity warn --include "$@"
-dotnet format analyzers "$solution" --severity warn --diagnostics LSA1000 LSA1100 --include "$@"
+dotnet format analyzers "$solution" --severity warn --diagnostics LSA1000 LSA1001 LSA1100 --include "$@"
 git add -- "$@"
 
 say "building $solution in Release"
