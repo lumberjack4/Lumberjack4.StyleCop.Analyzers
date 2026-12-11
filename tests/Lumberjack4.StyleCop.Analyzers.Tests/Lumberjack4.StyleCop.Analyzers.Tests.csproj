@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- xUnit v3 tests for every rule and code fix, run through Microsoft.CodeAnalysis.Testing: each test compiles a
+         small source file, checks the diagnostics against the [| |] markup, then applies the fix and checks the result.
+         An xUnit v3 test project is an executable built on Microsoft.Testing.Platform (global.json opts into it). -->
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+
+        <!-- Write test results and logs next to this project, wherever `dotnet test` is run from. -->
+        <TestingPlatformCommandLineArguments>$(TestingPlatformCommandLineArguments) --results-directory "$(MSBuildProjectDirectory)/TestResults"</TestingPlatformCommandLineArguments>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="xunit.v3" Version="4.0.4" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.CodeFix.Testing" Version="1.1.4" />
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" />
+
+        <!-- The testing library pulls in an older System.Security.Cryptography.Pkcs with known vulnerabilities (NU1902,
+             NU1903); pin the patched release so restore stays warning-free. -->
+        <PackageReference Include="System.Security.Cryptography.Pkcs" Version="11.0.1" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\..\src\Lumberjack4.StyleCop.Analyzers\Lumberjack4.StyleCop.Analyzers.csproj" />
+        <ProjectReference Include="..\..\src\Lumberjack4.StyleCop.Analyzers.CodeFixes\Lumberjack4.StyleCop.Analyzers.CodeFixes.csproj" />
+    </ItemGroup>
+
+</Project>

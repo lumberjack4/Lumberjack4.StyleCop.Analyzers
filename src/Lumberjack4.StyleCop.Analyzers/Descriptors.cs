@@ -1,0 +1,77 @@
+using Microsoft.CodeAnalysis;
+
+namespace Lumberjack4.StyleCop.Analyzers;
+
+/// <summary>
+/// Describes every rule the analyzers report: its ID, title, message, category and help link. Each analyzer reports
+/// through these descriptors, and AnalyzerReleases.Unshipped.md lists the same IDs and categories (the build checks the
+/// two agree).
+/// </summary>
+internal static class Descriptors
+{
+    #region Internal Fields
+
+    /// <summary>
+    /// Describes LSA1100: <c>#endregion</c> repeats its region's label.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor EndRegionLabel = Create(
+        DiagnosticIds.EndRegionLabel,
+        "#endregion must repeat its region's label",
+        "Write '#endregion {0}' to match its '#region'",
+        "Every '#endregion' repeats the label of the '#region' it closes, so the end of a long region says what it ends.");
+
+    #endregion Internal Fields
+
+    #region Private Methods
+
+    /// <summary>
+    /// Creates a descriptor for a warning that is on by default and links to the rule's page in the repository.
+    /// </summary>
+    /// <param name="id">
+    /// The rule's ID, from <see cref="DiagnosticIds"/>.
+    /// </param>
+    /// <param name="title">
+    /// The rule's short title.
+    /// </param>
+    /// <param name="messageFormat">
+    /// The message shown for each diagnostic, with <c>{0}</c>-style placeholders for its arguments.
+    /// </param>
+    /// <param name="description">
+    /// A longer explanation of the rule.
+    /// </param>
+    /// <returns>
+    /// The descriptor.
+    /// </returns>
+    private static DiagnosticDescriptor Create(string id, string title, string messageFormat, string description)
+    {
+        return new DiagnosticDescriptor(id, title, messageFormat, CategoryOf(id), DiagnosticSeverity.Warning, isEnabledByDefault: true, description, $"{HelpLinkBase}{id}.md");
+    }
+
+    /// <summary>
+    /// Gets a rule's category, which AnalyzerReleases.Unshipped.md must repeat.
+    /// </summary>
+    /// <param name="id">
+    /// The rule's ID.
+    /// </param>
+    /// <returns>
+    /// <c>Spacing</c>, <c>Layout</c> or <c>Files</c>.
+    /// </returns>
+    private static string CategoryOf(string id) => id.Substring(0, 5) switch
+    {
+        "LSA10" => "Spacing",
+        "LSA11" => "Readability",
+        "LSA12" => "Ordering",
+        "LSA13" => "Naming",
+        "LSA14" => "Maintainability",
+        "LSA15" => "Layout",
+        _       => "Documentation",
+    };
+
+    #endregion Private Methods
+
+    #region Private Fields
+
+    private const string HelpLinkBase = "https://github.com/lumberjack4/Lumberjack4.StyleCop.Analyzers/blob/main/docs/rules/";
+
+    #endregion Private Fields
+}

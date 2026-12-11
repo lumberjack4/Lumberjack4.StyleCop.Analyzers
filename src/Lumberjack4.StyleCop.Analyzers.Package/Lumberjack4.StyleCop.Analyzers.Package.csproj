@@ -1,0 +1,40 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- Builds the NuGet package, and nothing else: it has no code of its own. It puts the analyzer and code-fix
+         assemblies in analyzers/dotnet/cs, where the compiler and Visual Studio look for them, and marks the package as
+         a development dependency so it never flows on to anything that references a consuming project. -->
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <IsPackable>true</IsPackable>
+        <IncludeBuildOutput>false</IncludeBuildOutput>
+        <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+        <GenerateDocumentationFile>false</GenerateDocumentationFile>
+        <DevelopmentDependency>true</DevelopmentDependency>
+        <NoPackageAnalysis>true</NoPackageAnalysis>
+
+        <PackageId>Lumberjack4.StyleCop.Analyzers</PackageId>
+        <Description>Extra house-style rules for C#, alongside StyleCop.Analyzers: #endregion labels.</Description>
+        <PackageTags>analyzers;roslyn;stylecop;style</PackageTags>
+        <PackageReadmeFile>README.md</PackageReadmeFile>
+        <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzersToPackage</TargetsForTfmSpecificContentInPackage>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Lumberjack4.StyleCop.Analyzers\Lumberjack4.StyleCop.Analyzers.csproj" />
+        <ProjectReference Include="..\Lumberjack4.StyleCop.Analyzers.CodeFixes\Lumberjack4.StyleCop.Analyzers.CodeFixes.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <None Include="..\..\README.md" Pack="true" PackagePath="\" />
+        <None Include="..\..\hooks\pre-commit" Pack="true" PackagePath="hooks\" />
+    </ItemGroup>
+
+    <Target Name="AddAnalyzersToPackage">
+        <ItemGroup>
+            <TfmSpecificPackageFile Include="$(OutputPath)Lumberjack4.StyleCop.Analyzers.dll" PackagePath="analyzers/dotnet/cs" />
+            <TfmSpecificPackageFile Include="$(OutputPath)Lumberjack4.StyleCop.Analyzers.CodeFixes.dll" PackagePath="analyzers/dotnet/cs" />
+        </ItemGroup>
+    </Target>
+
+</Project>

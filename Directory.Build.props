@@ -1,0 +1,44 @@
+<Project>
+
+    <!--
+        Settings shared by every project in the solution. Don't re-declare these in individual .csproj files.
+
+        - Projects target .NET 11 unless they set their own target: the analyzers must target netstandard2.0, because
+          that's what Visual Studio and the compiler load analyzers as.
+        - Nullable reference types are ON, and nullable warnings fail the build so they can't pile up.
+        - Implicit usings are off, matching the house style.
+        - StyleCop.Analyzers checks the house style as build warnings. Its settings are in stylecop.json; the rules that
+          contradict the house style are turned off in .editorconfig, each with its reason.
+        - Release builds treat every warning as an error. CI builds Release, so no warning can reach main; Debug builds
+          keep them as warnings so half-finished work still runs.
+        - The package metadata is shared here; only the Package project is packable.
+    -->
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <LangVersion>latest</LangVersion>
+        <Nullable>enable</Nullable>
+        <WarningsAsErrors>$(WarningsAsErrors);nullable</WarningsAsErrors>
+        <ImplicitUsings>disable</ImplicitUsings>
+        <Deterministic>true</Deterministic>
+        <GenerateDocumentationFile>true</GenerateDocumentationFile>
+        <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+        <IsPackable>false</IsPackable>
+
+        <Version>0.1.0-beta.1</Version>
+        <Authors>Lumberjack4</Authors>
+        <Company>Lumberjack4</Company>
+        <Product>Lumberjack4.StyleCop.Analyzers</Product>
+        <RepositoryUrl>https://github.com/lumberjack4/Lumberjack4.StyleCop.Analyzers</RepositoryUrl>
+        <RepositoryType>git</RepositoryType>
+    </PropertyGroup>
+
+    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+        <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="StyleCop.Analyzers" Version="1.3.180" PrivateAssets="all" />
+        <AdditionalFiles Include="$(MSBuildThisFileDirectory)stylecop.json" Link="stylecop.json" />
+    </ItemGroup>
+
+</Project>

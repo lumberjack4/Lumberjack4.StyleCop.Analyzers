@@ -1,0 +1,76 @@
+# Lumberjack4.StyleCop.Analyzers
+
+House-style rules for C# that neither the `.editorconfig` nor [StyleCop.Analyzers](https://github.com/DotNetAnalyzers/StyleCopAnalyzers)
+can express, plus a pre-commit hook that applies every fix automatically. Each rule is an ordinary Roslyn analyzer:
+its warnings show in Visual Studio as you type (with a light-bulb fix where one exists), in `dotnet build`, and, with
+warnings as errors in Release, they fail CI.
+
+## Rules
+
+| ID | Category | Rule | Fix | Setting |
+|---|---|---|---|---|
+| [LSA1100](docs/rules/LSA1100.md) | Readability | `#endregion` repeats its region's label | Yes | |
+
+IDs follow StyleCop's category blocks, so `LSA1100` sits with StyleCop's `SA1100` readability rules: LSA1000s Spacing,
+LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s
+Documentation.
+
+Every rule is a warning by default. Settings are read from the project's `.editorconfig`; the values in brackets are
+used when a setting is missing. Turn a rule down or off like any other:
+
+```ini
+[*.cs]
+dotnet_diagnostic.LSA1100.severity = none
+```
+
+## Using it in a project
+
+The package is on [nuget.org](https://www.nuget.org/packages/Lumberjack4.StyleCop.Analyzers). Reference it from
+`Directory.Build.props`, next to StyleCop:
+
+```xml
+<PackageReference Include="Lumberjack4.StyleCop.Analyzers" Version="0.1.0-beta.1" PrivateAssets="all" />
+```
+
+## The pre-commit hook
+
+[`hooks/pre-commit`](hooks/pre-commit) fixes the house style in the C# files you're committing, then builds the
+solution in Release so anything it can't fix (a missing doc comment) stops the commit. It runs
+`dotnet format style` and `dotnet format analyzers`, which apply the fixes for the `.editorconfig` rules, StyleCop and
+these rules.
+
+Install it once per clone of a consuming repository:
+
+```bash
+mkdir -p .githooks
+cp path/to/hooks/pre-commit .githooks/pre-commit   # the package also carries it, under hooks/
+git config core.hooksPath .githooks
+```
+
+Commit `.githooks/pre-commit` so everyone gets the same hook, and mark it `text eol=lf` in `.gitattributes`. A file
+with unstaged changes as well as staged ones stops the commit rather than having its unstaged lines committed. Skip
+the hook for one commit with `git commit --no-verify`. It takes about 20 to 30 seconds, most of it loading the
+solution.
+
+## Building
+
+```bash
+dotnet build Lumberjack4.StyleCop.Analyzers.slnx
+dotnet test Lumberjack4.StyleCop.Analyzers.slnx
+dotnet pack src/Lumberjack4.StyleCop.Analyzers.Package -c Release -o artifacts
+```
+
+The analyzers target `netstandard2.0` and Roslyn 4.14, so any .NET 9 or later SDK, and Visual Studio 2022 17.14 or
+later, can load them.
+
+## Releasing
+
+1. Move the new rules from `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md` under a `## Release x.y.z`
+   heading.
+2. Set `<Version>` in `Directory.Build.props`.
+3. Tag the commit `vx.y.z` and push the tag. CI builds, tests, packs and publishes to nuget.org.
+
+Publishing uses nuget.org trusted publishing, so no API key is stored. It needs, once: a trusted publishing policy on
+nuget.org for this repository and `ci.yml`, and the repository secret `NUGET_USER` set to the nuget.org user name.
+
+A rule's ID never changes and a retired ID is never reused: other repositories' `.editorconfig` files refer to them.

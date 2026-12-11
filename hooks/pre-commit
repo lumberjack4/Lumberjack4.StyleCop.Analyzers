@@ -1,0 +1,68 @@
+#!/bin/sh
+#
+# Lumberjack4.StyleCop.Analyzers pre-commit hook.
+#
+# Fixes the house style in the C# files being committed, then builds in Release (where warnings are errors), so
+# anything that can't be fixed automatically stops the commit with the build's message.
+#
+#   1. Stops if a staged C# file also has unstaged changes: fixing and re-staging it would commit lines you didn't
+#      choose. Stage the whole file, or stash the rest, and commit again.
+#   2. Runs `dotnet format style` and `dotnet format analyzers` on the staged C# files. Together they apply the fixes
+#      for the .editorconfig rules, StyleCop and the LSA rules.
+#   3. Runs the LSA layout fixes once more, because another rule's fix can reformat a line and undo an earlier fix.
+#   4. Stages the fixed files again.
+#   5. Builds the solution in Release; any warning or error fails the commit.
+#
+# Install, once per clone: copy this file to .githooks/pre-commit and run  git config core.hooksPath .githooks
+# Skip it for one commit:  git commit --no-verify
+# Solution: the only *.slnx or *.sln at the repository root, or choose one with  git config lsa.solution App.slnx
+
+set -eu
+
+say() { printf 'pre-commit: %s\n' "$*"; }
+
+cd "$(git rev-parse --show-toplevel)"
+
+# The C# files in this commit: added, copied, modified or renamed. A commit with none has nothing to check.
+staged=$(git diff --cached --name-only --diff-filter=ACMR -- '*.cs')
+if [ -z "$staged" ]; then
+    exit 0
+fi
+
+# Find the solution: the one named in git config, or the only one at the root.
+solution=$(git config --get lsa.solution || true)
+if [ -z "$solution" ]; then
+    solution=$(ls -1 -- *.slnx *.sln 2>/dev/null || true)
+    if [ "$(printf '%s\n' "$solution" | grep -c .)" -ne 1 ]; then
+        say "found no single solution at the repository root; set one with: git config lsa.solution App.slnx"
+        exit 1
+    fi
+fi
+
+# Refuse partly staged files rather than commit their unstaged lines.
+partial=$(printf '%s\n' "$staged" | while IFS= read -r file; do git diff --quiet -- "$file" || printf '    %s\n' "$file"; done)
+if [ -n "$partial" ]; then
+    say "these files have unstaged changes as well as staged ones; stage or stash the rest first:"
+    printf '%s\n' "$partial"
+    exit 1
+fi
+
+# Pass the staged files to dotnet format as separate arguments, so names with spaces survive.
+set --
+while IFS= read -r file; do
+    set -- "$@" "$file"
+done <<FILES
+$staged
+FILES
+
+say "fixing the house style in $# C# file(s)"
+dotnet format style "$solution" --severity warn --include "$@"
+dotnet format analyzers "$solution" --severity warn --include "$@"
+dotnet format analyzers "$solution" --severity warn --diagnostics LSA1100 --include "$@"
+git add -- "$@"
+
+say "building $solution in Release"
+if ! dotnet build "$solution" --configuration Release --nologo --verbosity quiet; then
+    say "the Release build failed; fix the errors above and commit again (or skip this check with --no-verify)"
+    exit 1
+fi

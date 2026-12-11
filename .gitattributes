@@ -1,0 +1,44 @@
+# Line endings
+#
+# The repository stores every text file with LF (text=auto normalises on commit). The working copy gets CRLF on every
+# machine, Windows and WSL alike: an eol= attribute overrides each machine's core.autocrlf and core.eol settings, so
+# both see identical bytes and a checkout shared between them never shows line-ending changes. CRLF matches
+# .editorconfig, which is what Visual Studio and Rider write.
+* text=auto eol=crlf
+
+# Shell scripts run under Linux/WSL, where a CR breaks the shebang line.
+*.sh   text eol=lf
+*.bash text eol=lf
+
+# AI agent tooling is LF on every platform. Claude Code, Codex and OpenCode parse frontmatter in these files, some
+# parsers fail on CRLF, and the tools are often run from WSL against the Windows checkout.
+AGENTS.md      text eol=lf
+CLAUDE.md      text eol=lf
+opencode.jsonc text eol=lf
+.agents/**     text eol=lf
+.claude/**     text eol=lf
+.codex/**      text eol=lf
+
+# Binary files: never converted or diffed as text.
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.psd  binary
+*.tga  binary
+*.fbx  binary
+*.glb  binary
+*.blend binary
+*.wav  binary
+*.ogg  binary
+*.mp3  binary
+*.ttf  binary
+*.otf  binary
+*.zip  binary
+*.dll  binary
+*.exe  binary
+
+# Git hooks run under sh, so they need LF like any other shell script.
+hooks/* text eol=lf

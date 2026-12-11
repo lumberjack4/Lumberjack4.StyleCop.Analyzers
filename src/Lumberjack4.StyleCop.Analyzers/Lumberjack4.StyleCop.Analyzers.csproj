@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The analyzers: they find the problems and say how to fix each one, but change nothing themselves. They depend only
+         on the compiler API (Microsoft.CodeAnalysis.CSharp), never on Workspaces, so the compiler can load them during a
+         build. Roslyn 4.14 is the oldest version with every syntax node they use; any .NET 9 or later SDK can load it. -->
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <IsRoslynComponent>true</IsRoslynComponent>
+
+        <!-- The published package takes this project's name (see the Package project). NuGet refuses two projects in one
+             solution with the same package ID, so this never-packed project gets a different one. -->
+        <PackageId>Lumberjack4.StyleCop.Analyzers.Rules</PackageId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.14.0" PrivateAssets="all" />
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="4.14.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <AdditionalFiles Include="AnalyzerReleases.Shipped.md" />
+        <AdditionalFiles Include="AnalyzerReleases.Unshipped.md" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="Lumberjack4.StyleCop.Analyzers.CodeFixes" />
+        <InternalsVisibleTo Include="Lumberjack4.StyleCop.Analyzers.Tests" />
+    </ItemGroup>
+
+</Project>

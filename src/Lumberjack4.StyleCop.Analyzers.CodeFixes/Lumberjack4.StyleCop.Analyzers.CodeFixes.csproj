@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <!-- The code fixes behind the light bulb in Visual Studio and behind `dotnet format analyzers`. They need Workspaces,
+         which the compiler can't load, so they live apart from the analyzers. -->
+
+    <PropertyGroup>
+        <TargetFramework>netstandard2.0</TargetFramework>
+        <IsRoslynComponent>true</IsRoslynComponent>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.14.0" PrivateAssets="all" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\Lumberjack4.StyleCop.Analyzers\Lumberjack4.StyleCop.Analyzers.csproj" />
+    </ItemGroup>
+
+</Project>

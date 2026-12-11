@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Lumberjack4.StyleCop.Analyzers/Lumberjack4.StyleCop.Analyzers.csproj" />
+    <Project Path="src/Lumberjack4.StyleCop.Analyzers.CodeFixes/Lumberjack4.StyleCop.Analyzers.CodeFixes.csproj" />
+    <Project Path="src/Lumberjack4.StyleCop.Analyzers.Package/Lumberjack4.StyleCop.Analyzers.Package.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Lumberjack4.StyleCop.Analyzers.Tests/Lumberjack4.StyleCop.Analyzers.Tests.csproj" />
+  </Folder>
+</Solution>

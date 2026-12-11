@@ -1,0 +1,75 @@
+# Builds, tests and packs every push and pull request. A tag named vX.Y.Z also publishes the package to nuget.org,
+# after checking the tag matches <Version> in Directory.Build.props.
+#
+# Publishing uses nuget.org trusted publishing: a policy on nuget.org trusts this repository's ci.yml, and NuGet/login
+# swaps the job's GitHub identity token for a short-lived API key, so no key is stored. The repository secret
+# NUGET_USER holds the nuget.org user name the policy belongs to.
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build-test-pack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Build
+        run: dotnet build Lumberjack4.StyleCop.Analyzers.slnx --configuration Release
+
+      - name: Test
+        run: dotnet test Lumberjack4.StyleCop.Analyzers.slnx --configuration Release --no-build
+
+      - name: Pack
+        run: dotnet pack src/Lumberjack4.StyleCop.Analyzers.Package --configuration Release --no-build --output artifacts
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: package
+          path: artifacts/*.nupkg
+
+      # A release tag must match the version the package was built with, or nuget.org would get a mislabelled package.
+      - name: Check the tag matches the version
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          version=$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' Directory.Build.props)
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME doesn't match <Version>$version</Version>"
+            exit 1
+          fi
+
+  # Only this job can ask GitHub for an identity token, and only for a release tag.
+  publish:
+    needs: build-test-pack
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: package
+          path: artifacts
+
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "11.0.x"
+
+      - name: Log in to nuget.org
+        id: login
+        uses: NuGet/login@v1
+        with:
+          user: ${{ secrets.NUGET_USER }}
+
+      - name: Publish to nuget.org
+        run: dotnet nuget push "artifacts/*.nupkg" --source https://api.nuget.org/v3/index.json --api-key ${{ steps.login.outputs.NUGET_API_KEY }} --skip-duplicate
