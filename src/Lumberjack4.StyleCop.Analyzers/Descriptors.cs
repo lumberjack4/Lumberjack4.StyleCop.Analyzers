@@ -48,6 +48,24 @@ internal static class Descriptors
         "Every '#endregion' repeats the label of the '#region' it closes, so the end of a long region says what it ends.");
 
     /// <summary>
+    /// Describes LSA1501: a line of code is longer than <c>max_line_length</c>.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor LineLength = Create(
+        DiagnosticIds.LineLength,
+        "Line is too long",
+        "Line is {0} characters long; the limit is {1} (max_line_length)",
+        "A line of code must fit within the .editorconfig's max_line_length (180 when it isn't set; 'off' turns the check off).");
+
+    /// <summary>
+    /// Describes LSA1600: a documentation comment line is longer than <c>lsa_doc_comment_max_line_length</c>.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor DocCommentLineLength = Create(
+        DiagnosticIds.DocCommentLineLength,
+        "Documentation comment line is too long",
+        "Documentation comment line is {0} characters long; the limit is {1} (lsa_doc_comment_max_line_length)",
+        "A /// line must fit within lsa_doc_comment_max_line_length (120 when it isn't set; 'off' turns the check off).");
+
+    /// <summary>
     /// Describes LSA1400: the file's byte order mark doesn't match <c>charset</c>.
     /// </summary>
     internal static readonly DiagnosticDescriptor FileEncoding = Create(

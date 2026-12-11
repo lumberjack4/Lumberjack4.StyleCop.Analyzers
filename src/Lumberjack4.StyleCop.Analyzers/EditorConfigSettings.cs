@@ -7,9 +7,9 @@ namespace Lumberjack4.StyleCop.Analyzers;
 
 /// <summary>
 /// Reads the .editorconfig settings the rules depend on, so each project can choose its own limits. The standard keys
-/// (<c>max_line_length</c>, <c>charset</c>, <c>end_of_line</c>) are used where one exists. When a key isn't set, the
-/// rules fall back to the house style's values. It also reads the one MSBuild property the package makes visible to
-/// analyzers.
+/// (<c>max_line_length</c>, <c>charset</c>, <c>end_of_line</c>) are used where one exists; the package's own keys start
+/// with <c>lsa_</c>. When a key isn't set, the rules fall back to the house style's values. It also reads the one
+/// MSBuild property the package makes visible to analyzers.
 /// </summary>
 internal static class EditorConfigSettings
 {
@@ -19,6 +19,11 @@ internal static class EditorConfigSettings
     /// The standard key for the longest allowed line of code.
     /// </summary>
     internal const string MaxLineLength = "max_line_length";
+
+    /// <summary>
+    /// The package's key for the longest allowed documentation comment line.
+    /// </summary>
+    internal const string DocCommentMaxLineLength = "lsa_doc_comment_max_line_length";
 
     /// <summary>
     /// The standard key for a file's character set (<c>utf-8</c> or <c>utf-8-bom</c>).
@@ -41,6 +46,11 @@ internal static class EditorConfigSettings
     /// The house style's longest line of code, used when <see cref="MaxLineLength"/> isn't set.
     /// </summary>
     internal const int DefaultMaxLineLength = 180;
+
+    /// <summary>
+    /// The house style's longest documentation comment line, used when <see cref="DocCommentMaxLineLength"/> isn't set.
+    /// </summary>
+    internal const int DefaultDocCommentMaxLineLength = 120;
 
     /// <summary>
     /// The house style's character set, used when <see cref="Charset"/> isn't set.

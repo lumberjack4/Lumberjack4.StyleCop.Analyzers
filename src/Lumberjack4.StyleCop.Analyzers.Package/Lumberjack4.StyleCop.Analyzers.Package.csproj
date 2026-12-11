@@ -15,7 +15,7 @@
         <NoPackageAnalysis>true</NoPackageAnalysis>
 
         <PackageId>Lumberjack4.StyleCop.Analyzers</PackageId>
-        <Description>Extra house-style rules for C#, alongside StyleCop.Analyzers: spread spacing, = and =&gt; alignment, single-statement bodies, #endregion labels, file encoding and line endings.</Description>
+        <Description>Extra house-style rules for C#, alongside StyleCop.Analyzers: spread spacing, = and =&gt; alignment, single-statement bodies, #endregion labels, line length, file encoding and line endings.</Description>
         <PackageTags>analyzers;roslyn;stylecop;style</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
         <TargetsForTfmSpecificContentInPackage>$(TargetsForTfmSpecificContentInPackage);AddAnalyzersToPackage</TargetsForTfmSpecificContentInPackage>

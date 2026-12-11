@@ -15,6 +15,8 @@ warnings as errors in Release, they fail CI.
 | [LSA1400](docs/rules/LSA1400.md) | Maintainability | The byte order mark matches `charset` (not checked in Visual Studio) | Yes | `charset` (`utf-8-bom`) |
 | [LSA1401](docs/rules/LSA1401.md) | Maintainability | Line endings match `end_of_line` | Yes | `end_of_line` (`crlf`) |
 | [LSA1500](docs/rules/LSA1500.md) | Layout | A single-statement body goes on its condition's line: `if (x is null) { return; }` | Yes | `max_line_length` |
+| [LSA1501](docs/rules/LSA1501.md) | Layout | Lines of code fit within `max_line_length` | No | `max_line_length` (180) |
+| [LSA1600](docs/rules/LSA1600.md) | Documentation | `///` lines fit within `lsa_doc_comment_max_line_length` | No | `lsa_doc_comment_max_line_length` (120) |
 
 IDs follow StyleCop's category blocks, so `LSA1500` sits with StyleCop's `SA1500` layout rules: LSA1000s Spacing,
 LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s
@@ -25,6 +27,8 @@ used when a setting is missing. Turn a rule down or off like any other:
 
 ```ini
 [*.cs]
+max_line_length = 180
+lsa_doc_comment_max_line_length = 120
 dotnet_diagnostic.LSA1500.severity = none
 ```
 
@@ -40,7 +44,7 @@ The package is on [nuget.org](https://www.nuget.org/packages/Lumberjack4.StyleCo
 ## The pre-commit hook
 
 [`hooks/pre-commit`](hooks/pre-commit) fixes the house style in the C# files you're committing, then builds the
-solution in Release so anything it can't fix (a missing doc comment) stops the commit. It runs
+solution in Release so anything it can't fix (a long line, a missing doc comment) stops the commit. It runs
 `dotnet format style` and `dotnet format analyzers`, which apply the fixes for the `.editorconfig` rules, StyleCop and
 these rules. It never runs `dotnet format whitespace`, because that undoes LSA1001's alignment.
 

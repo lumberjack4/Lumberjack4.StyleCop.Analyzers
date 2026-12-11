@@ -41,5 +41,16 @@ public static class DiagnosticIds
     /// </summary>
     public const string SingleStatementBody = "LSA1500";
 
+    /// <summary>
+    /// The rule that limits the length of a line of code (<c>max_line_length</c>, 180 by default).
+    /// </summary>
+    public const string LineLength = "LSA1501";
+
+    /// <summary>
+    /// The rule that limits the length of a documentation comment line (<c>lsa_doc_comment_max_line_length</c>, 120 by
+    /// default).
+    /// </summary>
+    public const string DocCommentLineLength = "LSA1600";
+
     #endregion Public Fields
 }
