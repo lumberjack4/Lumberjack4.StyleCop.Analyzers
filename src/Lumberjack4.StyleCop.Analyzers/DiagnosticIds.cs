@@ -12,6 +12,11 @@ public static class DiagnosticIds
     #region Public Fields
 
     /// <summary>
+    /// The rule that forbids whitespace after a spread element's <c>..</c>: <c>[..cards]</c>, not <c>[.. cards]</c>.
+    /// </summary>
+    public const string SpreadElementSpacing = "LSA1000";
+
+    /// <summary>
     /// The rule that makes <c>#endregion</c> repeat its region's label.
     /// </summary>
     public const string EndRegionLabel = "LSA1100";

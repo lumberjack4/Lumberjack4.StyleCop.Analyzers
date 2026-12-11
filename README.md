@@ -9,6 +9,7 @@ warnings as errors in Release, they fail CI.
 
 | ID | Category | Rule | Fix | Setting |
 |---|---|---|---|---|
+| [LSA1000](docs/rules/LSA1000.md) | Spacing | No space after a spread's `..`: `[..cards]`, not `[.. cards]` | Yes | |
 | [LSA1100](docs/rules/LSA1100.md) | Readability | `#endregion` repeats its region's label | Yes | |
 
 IDs follow StyleCop's category blocks, so `LSA1100` sits with StyleCop's `SA1100` readability rules: LSA1000s Spacing,

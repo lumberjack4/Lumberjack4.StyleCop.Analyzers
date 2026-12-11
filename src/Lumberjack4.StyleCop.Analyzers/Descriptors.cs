@@ -12,6 +12,15 @@ internal static class Descriptors
     #region Internal Fields
 
     /// <summary>
+    /// Describes LSA1000: no whitespace after a spread element's <c>..</c>.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor SpreadElementSpacing = Create(
+        DiagnosticIds.SpreadElementSpacing,
+        "Spread element must not be followed by a space",
+        "Remove the space after '..'",
+        "Write a spread with no space after its '..': [..cards], not [.. cards]. Visual Studio's formatter adds the space, so this removes it.");
+
+    /// <summary>
     /// Describes LSA1100: <c>#endregion</c> repeats its region's label.
     /// </summary>
     internal static readonly DiagnosticDescriptor EndRegionLabel = Create(

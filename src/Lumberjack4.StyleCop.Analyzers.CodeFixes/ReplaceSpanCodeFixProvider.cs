@@ -9,9 +9,10 @@ using Microsoft.CodeAnalysis.Text;
 namespace Lumberjack4.StyleCop.Analyzers.CodeFixes;
 
 /// <summary>
-/// Fixes the rule whose analyzer already worked out the corrected text: LSA1100 (<c>#endregion</c> labels). Each
-/// diagnostic carries the span to replace and its replacement (see <see cref="FixProperties"/>), so the fix is a plain
-/// text edit. Fix All uses the batch fixer, which merges the edits; they never overlap within one rule.
+/// Fixes the rules whose analyzer already worked out the corrected text: LSA1000 (spread spacing) and LSA1100
+/// (<c>#endregion</c> labels). Each diagnostic carries the span to replace and its replacement (see
+/// <see cref="FixProperties"/>), so the fix is a plain text edit. Fix All uses the batch fixer, which merges the edits;
+/// they never overlap within one rule.
 /// </summary>
 [ExportCodeFixProvider(LanguageNames.CSharp, Name = nameof(ReplaceSpanCodeFixProvider))]
 public sealed class ReplaceSpanCodeFixProvider : CodeFixProvider
@@ -21,6 +22,7 @@ public sealed class ReplaceSpanCodeFixProvider : CodeFixProvider
     /// <inheritdoc/>
     public override ImmutableArray<string> FixableDiagnosticIds { get; } =
     [
+        DiagnosticIds.SpreadElementSpacing,
         DiagnosticIds.EndRegionLabel,
     ];
 
@@ -61,7 +63,8 @@ public sealed class ReplaceSpanCodeFixProvider : CodeFixProvider
     /// </returns>
     private static string Title(string id) => id switch
     {
-        _ => "Repeat the region's label",
+        DiagnosticIds.SpreadElementSpacing => "Remove the space after '..'",
+        _                                  => "Repeat the region's label",
     };
 
     /// <summary>
