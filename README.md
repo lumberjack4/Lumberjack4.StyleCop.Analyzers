@@ -73,6 +73,29 @@ dotnet pack src/Lumberjack4.StyleCop.Analyzers.Package -c Release -o artifacts
 The analyzers target `netstandard2.0` and Roslyn 4.14, so any .NET 9 or later SDK, and Visual Studio 2022 17.14 or
 later, can load them.
 
+## Trying unreleased changes in another repository
+
+[`scripts/pack-local.ps1`](scripts/pack-local.ps1) packs the current code as a pre-release version such as
+`0.1.0-dev.3` into a local folder, so another repository can use it without a release. Nothing is published
+and no version in this repository changes. Each run gets the next `dev` number, because NuGet caches a package by its
+version forever.
+
+The folder is named by the `LOCAL_PACKAGES_PATH` environment variable, which keeps each machine's paths out of the
+repository. Set it once, as a user environment variable, then open a new terminal (or pass `-Output` to the script).
+
+```powershell
+./scripts/pack-local.ps1                     # 0.1.0-dev.N now; after 0.1.0 ships, 0.1.1-dev.N
+./scripts/pack-local.ps1 -BaseVersion 0.2.0  # dev builds of a release that adds rules
+```
+
+In the other repository:
+
+1. Add the folder as a package source, once per machine. It's a user-level setting, so no repository changes:
+   `dotnet nuget add source $env:LOCAL_PACKAGES_PATH --name local-packages`.
+2. Change the package reference to the printed version, or float to the newest dev build: `Version="0.1.0-dev.*"`.
+   Put the release version back before committing.
+3. Restart Visual Studio, which keeps analyzers loaded until it closes.
+
 ## Releasing
 
 1. Move the new rules from `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md` under a `## Release x.y.z`
