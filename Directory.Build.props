@@ -24,7 +24,7 @@
         <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
         <IsPackable>false</IsPackable>
 
-        <Version>0.1.0-beta.1</Version>
+        <Version>0.1.0-beta.2</Version>
         <Authors>Lumberjack4</Authors>
         <Company>Lumberjack4</Company>
         <Product>Lumberjack4.StyleCop.Analyzers</Product>

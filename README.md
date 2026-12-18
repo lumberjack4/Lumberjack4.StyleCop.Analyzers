@@ -43,7 +43,7 @@ The package is on [nuget.org](https://www.nuget.org/packages/Lumberjack4.StyleCo
 `Directory.Build.props`, next to StyleCop:
 
 ```xml
-<PackageReference Include="Lumberjack4.StyleCop.Analyzers" Version="0.1.0-beta.1" PrivateAssets="all" />
+<PackageReference Include="Lumberjack4.StyleCop.Analyzers" Version="0.1.0-beta.2" PrivateAssets="all" />
 ```
 
 ## The pre-commit hook
