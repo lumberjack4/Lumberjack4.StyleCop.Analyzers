@@ -93,6 +93,15 @@ internal static class Descriptors
         "In comments and documentation, a sentence ending in '.', '?' or '!' is followed by one space, not two or more.");
 
     /// <summary>
+    /// Describes LSA1602: a top-level documentation tag's content is laid out as configured.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor DocTagLayout = Create(
+        DiagnosticIds.DocTagLayout,
+        "Lay out documentation tag content as configured",
+        "Put the <{0}> content {1} (lsa_doc_comment_tag_layout)",
+        "Top-level documentation tags follow lsa_doc_comment_tag_layout: multiline (the default) puts the content on its own lines between the tags, and inline puts it right next to them.");
+
+    /// <summary>
     /// Describes LSA1400: the file's byte order mark doesn't match <c>charset</c>.
     /// </summary>
     internal static readonly DiagnosticDescriptor FileEncoding = Create(

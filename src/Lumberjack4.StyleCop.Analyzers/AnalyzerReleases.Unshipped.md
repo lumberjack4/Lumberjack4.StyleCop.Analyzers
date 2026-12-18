@@ -16,3 +16,4 @@ LSA1501 | Layout | Warning | LineLengthAnalyzer
 LSA1502 | Layout | Warning | FieldGroupSpacingAnalyzer
 LSA1600 | Documentation | Warning | LineLengthAnalyzer
 LSA1601 | Documentation | Warning | SentenceSpacingAnalyzer
+LSA1602 | Documentation | Warning | DocTagLayoutAnalyzer

@@ -8,8 +8,8 @@ namespace Lumberjack4.StyleCop.Analyzers;
 /// <summary>
 /// Reads the .editorconfig settings the rules depend on, so each project can choose its own limits. The standard keys
 /// (<c>max_line_length</c>, <c>charset</c>, <c>end_of_line</c>) are used where one exists; the package's own keys start
-/// with <c>lsa_</c>. When a key isn't set, the rules fall back to the house style's values. It also reads the one
-/// MSBuild property the package makes visible to analyzers.
+/// with <c>lsa_</c>. When a key isn't set, the rules fall back to the house style's values. It also reads the one MSBuild
+/// property the package makes visible to analyzers.
 /// </summary>
 internal static class EditorConfigSettings
 {
@@ -24,6 +24,24 @@ internal static class EditorConfigSettings
     /// The package's key for the longest allowed documentation comment line.
     /// </summary>
     internal const string DocCommentMaxLineLength = "lsa_doc_comment_max_line_length";
+
+    /// <summary>
+    /// The package's key for the layout of the standard top-level documentation tags (<c>multiline</c> or
+    /// <c>inline</c>).
+    /// </summary>
+    internal const string DocTagLayout = "lsa_doc_comment_tag_layout";
+
+    /// <summary>
+    /// The package's key for the documentation tags that always use the <c>multiline</c> layout, whatever
+    /// <see cref="DocTagLayout"/> says.
+    /// </summary>
+    internal const string DocTagMultilineTags = "lsa_doc_comment_multiline_tags";
+
+    /// <summary>
+    /// The package's key for the documentation tags that always use the <c>inline</c> layout, whatever
+    /// <see cref="DocTagLayout"/> says.
+    /// </summary>
+    internal const string DocTagInlineTags = "lsa_doc_comment_inline_tags";
 
     /// <summary>
     /// The standard key for a file's character set (<c>utf-8</c> or <c>utf-8-bom</c>).

@@ -68,5 +68,11 @@ public static class DiagnosticIds
     /// </summary>
     public const string SentenceSpacing = "LSA1601";
 
+    /// <summary>
+    /// The rule that lays out a top-level documentation tag's content as configured
+    /// (<c>lsa_doc_comment_tag_layout</c>, <c>multiline</c> by default).
+    /// </summary>
+    public const string DocTagLayout = "LSA1602";
+
     #endregion Public Fields
 }

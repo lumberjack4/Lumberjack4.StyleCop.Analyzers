@@ -20,6 +20,7 @@ warnings as errors in Release, they fail CI.
 | [LSA1502](docs/rules/LSA1502.md) | Layout | A blank line separates the `const`, `static` and instance field groups | Yes | |
 | [LSA1600](docs/rules/LSA1600.md) | Documentation | `///` lines fit within `lsa_doc_comment_max_line_length` | No | `lsa_doc_comment_max_line_length` (120) |
 | [LSA1601](docs/rules/LSA1601.md) | Documentation | One space, not two, after a sentence's end in comments and documentation | Yes | |
+| [LSA1602](docs/rules/LSA1602.md) | Documentation | Top-level `///` tag content goes on its own lines, or inline next to the tags | Yes | `lsa_doc_comment_tag_layout` (`multiline`), `lsa_doc_comment_inline_tags`, `lsa_doc_comment_multiline_tags` |
 
 IDs follow StyleCop's category blocks, so `LSA1500` sits with StyleCop's `SA1500` layout rules: LSA1000s Spacing,
 LSA1100s Readability, LSA1200s Ordering, LSA1300s Naming, LSA1400s Maintainability, LSA1500s Layout and LSA1600s
@@ -32,6 +33,7 @@ used when a setting is missing. Turn a rule down or off like any other:
 [*.cs]
 max_line_length = 180
 lsa_doc_comment_max_line_length = 120
+lsa_doc_comment_tag_layout = multiline
 dotnet_diagnostic.LSA1500.severity = none
 ```
 
