@@ -103,7 +103,8 @@ In the other repository:
 ## Releasing
 
 1. Move the new rules from `AnalyzerReleases.Unshipped.md` to `AnalyzerReleases.Shipped.md` under a `## Release x.y.z`
-   heading.
+   heading. The heading takes no pre-release label (the build rejects one), so `0.2.0-beta.1` ships under
+   `## Release 0.2.0`. A release that adds rules always bumps the minor version, so headings never repeat.
 2. Set `<Version>` in `Directory.Build.props`.
 3. Tag the commit `vx.y.z` and push the tag. CI builds, tests, packs and publishes to nuget.org.
 
