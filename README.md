@@ -12,6 +12,7 @@ warnings as errors in Release, they fail CI.
 | [LSA1000](docs/rules/LSA1000.md) | Spacing | No space after a spread's `..`: `[..cards]`, not `[.. cards]` | Yes | |
 | [LSA1001](docs/rules/LSA1001.md) | Spacing | `=` and `=>` line up on consecutive lines | Yes | |
 | [LSA1100](docs/rules/LSA1100.md) | Readability | `#endregion` repeats its region's label | Yes | |
+| [LSA1101](docs/rules/LSA1101.md) | Readability | An empty property pattern says it's a null check: `{ /* not null */ } name`, `not null` or `null` | Yes | |
 | [LSA1400](docs/rules/LSA1400.md) | Maintainability | The byte order mark matches `charset` (not checked in Visual Studio) | Yes | `charset` (`utf-8-bom`) |
 | [LSA1401](docs/rules/LSA1401.md) | Maintainability | Line endings match `end_of_line` | Yes | `end_of_line` (`crlf`) |
 | [LSA1500](docs/rules/LSA1500.md) | Layout | A single-statement body goes on its condition's line: `if (x is null) { return; }` | Yes | `max_line_length` |

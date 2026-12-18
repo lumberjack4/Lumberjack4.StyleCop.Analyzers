@@ -48,6 +48,15 @@ internal static class Descriptors
         "Every '#endregion' repeats the label of the '#region' it closes, so the end of a long region says what it ends.");
 
     /// <summary>
+    /// Describes LSA1101: an empty property pattern says it's a null check.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor EmptyPropertyPattern = Create(
+        DiagnosticIds.EmptyPropertyPattern,
+        "Empty property pattern must say it's a null check",
+        "Write '{0}' instead of '{1}'",
+        "A bare '{ }' pattern is easy to misread: write '{ /* not null */ } name' when it names the value, 'not null' when it doesn't, and 'null' for 'not { }'.");
+
+    /// <summary>
     /// Describes LSA1501: a line of code is longer than <c>max_line_length</c>.
     /// </summary>
     internal static readonly DiagnosticDescriptor LineLength = Create(

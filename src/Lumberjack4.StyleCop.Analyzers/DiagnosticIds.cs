@@ -27,6 +27,12 @@ public static class DiagnosticIds
     public const string EndRegionLabel = "LSA1100";
 
     /// <summary>
+    /// The rule that makes an empty property pattern say it's a null check: <c>{ /* not null */ } name</c>,
+    /// <c>not null</c> or <c>null</c>.
+    /// </summary>
+    public const string EmptyPropertyPattern = "LSA1101";
+
+    /// <summary>
     /// The rule that checks a file's byte order mark against <c>charset</c> (<c>utf-8-bom</c> by default).
     /// </summary>
     public const string FileEncoding = "LSA1400";
