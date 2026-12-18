@@ -57,6 +57,15 @@ internal static class Descriptors
         "A bare '{ }' pattern is easy to misread: write '{ /* not null */ } name' when it names the value, 'not null' when it doesn't, and 'null' for 'not { }'.");
 
     /// <summary>
+    /// Describes LSA1502: a blank line separates the <c>const</c>, <c>static</c> and instance field groups.
+    /// </summary>
+    internal static readonly DiagnosticDescriptor FieldGroupSpacing = Create(
+        DiagnosticIds.FieldGroupSpacing,
+        "Separate field groups with a blank line",
+        "Put a blank line between the {0} fields and the {1} fields",
+        "A blank line separates the const fields from the static fields, and the static fields from the instance fields.");
+
+    /// <summary>
     /// Describes LSA1501: a line of code is longer than <c>max_line_length</c>.
     /// </summary>
     internal static readonly DiagnosticDescriptor LineLength = Create(

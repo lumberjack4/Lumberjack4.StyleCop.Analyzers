@@ -53,6 +53,11 @@ public static class DiagnosticIds
     public const string LineLength = "LSA1501";
 
     /// <summary>
+    /// The rule that puts a blank line between the <c>const</c>, <c>static</c> and instance field groups.
+    /// </summary>
+    public const string FieldGroupSpacing = "LSA1502";
+
+    /// <summary>
     /// The rule that limits the length of a documentation comment line (<c>lsa_doc_comment_max_line_length</c>, 120 by
     /// default).
     /// </summary>

@@ -13,5 +13,6 @@ LSA1400 | Maintainability | Warning | FileEncodingAnalyzer
 LSA1401 | Maintainability | Warning | LineEndingsAnalyzer
 LSA1500 | Layout | Warning | SingleStatementBodyAnalyzer
 LSA1501 | Layout | Warning | LineLengthAnalyzer
+LSA1502 | Layout | Warning | FieldGroupSpacingAnalyzer
 LSA1600 | Documentation | Warning | LineLengthAnalyzer
 LSA1601 | Documentation | Warning | SentenceSpacingAnalyzer
