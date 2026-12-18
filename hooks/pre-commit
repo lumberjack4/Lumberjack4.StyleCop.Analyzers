@@ -2,8 +2,9 @@
 #
 # Lumberjack4.StyleCop.Analyzers pre-commit hook.
 #
-# Fixes the house style in the C# files being committed, then builds in Release (where warnings are errors), so
-# anything that can't be fixed automatically stops the commit with the build's message.
+# Fixes the house style in the C# files being committed, then builds the solution in Release. Only rules at warning
+# or error severity are fixed; a rule set to suggestion or none is left alone. What can't be fixed automatically
+# stops the commit only if the build fails on it: set TreatWarningsAsErrors in Release for warnings to do that.
 #
 #   1. Stops if a staged C# file also has unstaged changes: fixing and re-staging it would commit lines you didn't
 #      choose. Stage the whole file, or stash the rest, and commit again.
@@ -12,7 +13,7 @@
 #      alignment LSA1001 asks for.
 #   3. Runs the LSA layout fixes once more, because another rule's fix can reformat a line and break its alignment.
 #   4. Stages the fixed files again.
-#   5. Builds the solution in Release; any warning or error fails the commit.
+#   5. Builds the solution in Release; a build error fails the commit (a warning too, with TreatWarningsAsErrors).
 #
 # Install, once per clone: copy this file to .githooks/pre-commit and run  git config core.hooksPath .githooks
 # Skip it for one commit:  git commit --no-verify

@@ -49,9 +49,19 @@ The package is on [nuget.org](https://www.nuget.org/packages/Lumberjack4.StyleCo
 ## The pre-commit hook
 
 [`hooks/pre-commit`](hooks/pre-commit) fixes the house style in the C# files you're committing, then builds the
-solution in Release so anything it can't fix (a long line, a missing doc comment) stops the commit. It runs
-`dotnet format style` and `dotnet format analyzers`, which apply the fixes for the `.editorconfig` rules, StyleCop and
-these rules. It never runs `dotnet format whitespace`, because that undoes LSA1001's alignment.
+solution in Release. It runs `dotnet format style` and `dotnet format analyzers`, which apply the fixes for the
+`.editorconfig` rules, StyleCop and these rules. It never runs `dotnet format whitespace`, because that undoes LSA1001's
+alignment.
+
+Only rules at warning or error severity are fixed, including each analyzer's defaults; a rule set to `suggestion` or
+`none` in the `.editorconfig` is left alone. A warning the hook can't fix (a long line, a missing doc comment) stops
+the commit only if the Release build treats warnings as errors:
+
+```xml
+<TreatWarningsAsErrors Condition="'$(Configuration)' == 'Release'">true</TreatWarningsAsErrors>
+```
+
+Without it, the commit goes through and the warning stays in the build output.
 
 Install it once per clone of a consuming repository:
 
