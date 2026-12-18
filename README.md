@@ -112,3 +112,7 @@ Publishing uses nuget.org trusted publishing, so no API key is stored. It needs,
 nuget.org for this repository and `ci.yml`, and the repository secret `NUGET_USER` set to the nuget.org user name.
 
 A rule's ID never changes and a retired ID is never reused: other repositories' `.editorconfig` files refer to them.
+
+## License
+
+[MIT](LICENSE).

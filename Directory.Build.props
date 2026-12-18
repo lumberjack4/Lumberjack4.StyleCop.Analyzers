@@ -28,6 +28,7 @@
         <Authors>Lumberjack4</Authors>
         <Company>Lumberjack4</Company>
         <Product>Lumberjack4.StyleCop.Analyzers</Product>
+        <PackageLicenseExpression>MIT</PackageLicenseExpression>
         <RepositoryUrl>https://github.com/lumberjack4/Lumberjack4.StyleCop.Analyzers</RepositoryUrl>
         <RepositoryType>git</RepositoryType>
     </PropertyGroup>
